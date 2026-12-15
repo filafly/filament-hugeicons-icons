@@ -30,9 +30,20 @@
       "Filafly\\Icons\\Hugeicons\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Filafly\\Icons\\Hugeicons\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/phpunit",
+    "format": "vendor/bin/pint"
+  },
   "minimum-stability": "stable",
   "prefer-stable": true,
   "require-dev": {
-    "laravel/pint": "^1.22"
+    "laravel/pint": "^1.22",
+    "orchestra/testbench": "^10.0 || ^11.0",
+    "phpunit/phpunit": "^11.5 || ^12.3"
   }
 }

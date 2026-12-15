@@ -49,6 +49,7 @@ enum Hugeicons: string implements ScalableIcon
     case AdobePremier = 'adobe-premier';
     case AdobeXd = 'adobe-xd';
     case Adventure = 'adventure';
+    /** @deprecated Not in Hugeicons' free set. Kept so existing code keeps working. */
     case Advertisement = 'advertisement';
     case Advertisiment = 'advertisiment';
     case Adzan = 'adzan';
@@ -321,7 +322,9 @@ enum Hugeicons: string implements ScalableIcon
     case ArrangeByLettersAz = 'arrange-by-letters-az';
     case ArrangeByLettersZA = 'arrange-by-letters-z-a';
     case ArrangeByLettersZa = 'arrange-by-letters-za';
+    /** @deprecated Not in Hugeicons' free set under this name. Use ArrangeByNumbersOneNine, the same icon. */
     case ArrangeByNumbers19 = 'arrange-by-numbers-19';
+    /** @deprecated Not in Hugeicons' free set under this name. Use ArrangeByNumbersNineOne, the same icon. */
     case ArrangeByNumbers91 = 'arrange-by-numbers-91';
     case ArrangeByNumbersNineOne = 'arrange-by-numbers-nine-one';
     case ArrangeByNumbersOneNine = 'arrange-by-numbers-one-nine';
@@ -2238,8 +2241,11 @@ enum Hugeicons: string implements ScalableIcon
     case FirstBracket = 'first-bracket';
     case FirstBracketCircle = 'first-bracket-circle';
     case FirstBracketSquare = 'first-bracket-square';
+    /** @deprecated Not in Hugeicons' free set under this name. Use FirstBracket, the same icon. */
     case FirstBrecket = 'first-brecket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use FirstBracketCircle, the same icon. */
     case FirstBrecketCircle = 'first-brecket-circle';
+    /** @deprecated Not in Hugeicons' free set under this name. Use FirstBracketSquare, the same icon. */
     case FirstBrecketSquare = 'first-brecket-square';
     case Fish = 'fish';
     case FishFood = 'fish-food';
@@ -4437,10 +4443,13 @@ enum Hugeicons: string implements ScalableIcon
     case Root02 = 'root-02';
     case RootCircle = 'root-circle';
     case RootFirstBracket = 'root-first-bracket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use RootFirstBracket, the same icon. */
     case RootFirstBrecket = 'root-first-brecket';
     case RootSecondBracket = 'root-second-bracket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use RootSecondBracket, the same icon. */
     case RootSecondBrecket = 'root-second-brecket';
     case RootThirdBracket = 'root-third-bracket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use RootThirdBracket, the same icon. */
     case RootThirdBrecket = 'root-third-brecket';
     case Rose = 'rose';
     case Rotate01 = 'rotate-01';
@@ -4614,8 +4623,11 @@ enum Hugeicons: string implements ScalableIcon
     case SecondBracket = 'second-bracket';
     case SecondBracketCircle = 'second-bracket-circle';
     case SecondBracketSquare = 'second-bracket-square';
+    /** @deprecated Not in Hugeicons' free set under this name. Use SecondBracket, the same icon. */
     case SecondBrecket = 'second-brecket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use SecondBracketCircle, the same icon. */
     case SecondBrecketCircle = 'second-brecket-circle';
+    /** @deprecated Not in Hugeicons' free set under this name. Use SecondBracketSquare, the same icon. */
     case SecondBrecketSquare = 'second-brecket-square';
     case Section = 'section';
     case SecuredNetwork = 'secured-network';
@@ -4836,6 +4848,7 @@ enum Hugeicons: string implements ScalableIcon
     case Sketch = 'sketch';
     case Skew = 'skew';
     case Ski = 'ski';
+    /** @deprecated Not in Hugeicons' free set. Kept so existing code keeps working. */
     case SkiDiceFaces01 = 'ski-dice-faces-01';
     case SkipBack = 'skip-back';
     case SkipForward = 'skip-forward';
@@ -4916,7 +4929,9 @@ enum Hugeicons: string implements ScalableIcon
     case Sorting03 = 'sorting-03';
     case Sorting04 = 'sorting-04';
     case Sorting05 = 'sorting-05';
+    /** @deprecated Not in Hugeicons' free set under this name. Use SortingOneNine, the same icon. */
     case Sorting19 = 'sorting-19';
+    /** @deprecated Not in Hugeicons' free set under this name. Use SortingNineOne, the same icon. */
     case Sorting91 = 'sorting-91';
     case SortingAZ01 = 'sorting-a-z-01';
     case SortingAZ02 = 'sorting-a-z-02';
@@ -5456,8 +5471,11 @@ enum Hugeicons: string implements ScalableIcon
     case ThirdBracket = 'third-bracket';
     case ThirdBracketCircle = 'third-bracket-circle';
     case ThirdBracketSquare = 'third-bracket-square';
+    /** @deprecated Not in Hugeicons' free set under this name. Use ThirdBracket, the same icon. */
     case ThirdBrecket = 'third-brecket';
+    /** @deprecated Not in Hugeicons' free set under this name. Use ThirdBracketCircle, the same icon. */
     case ThirdBrecketCircle = 'third-brecket-circle';
+    /** @deprecated Not in Hugeicons' free set under this name. Use ThirdBracketSquare, the same icon. */
     case ThirdBrecketSquare = 'third-brecket-square';
     case ThoughtBubble = 'thought-bubble';
     case Thread = 'thread';
@@ -5590,6 +5608,7 @@ enum Hugeicons: string implements ScalableIcon
     case Tractor = 'tractor';
     case TradeDown = 'trade-down';
     case TradeMark = 'trade-mark';
+    /** @deprecated Not in Hugeicons' free set. Kept so existing code keeps working. */
     case TradeMarkCircle = 'trade-mark-circle';
     case TradeUp = 'trade-up';
     case Trademark = 'trademark';
@@ -5649,6 +5668,7 @@ enum Hugeicons: string implements ScalableIcon
     case Trolley02 = 'trolley-02';
     case Trophy = 'trophy';
     case TropicalStorm = 'tropical-storm';
+    /** @deprecated Not in Hugeicons' free set under this name. Use TropicalStormTracks01, the same icon. */
     case TropicalStormTracks = 'tropical-storm-tracks';
     case TropicalStormTracks01 = 'tropical-storm-tracks-01';
     case TropicalStormTracks02 = 'tropical-storm-tracks-02';
