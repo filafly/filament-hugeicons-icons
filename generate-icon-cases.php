@@ -6,7 +6,8 @@
  * blade-hugeicons ships more SVGs than Hugeicons' free set, so only icons listed in
  * free-icons.txt (the exports of the MIT-licensed @hugeicons/core-free-icons npm package)
  * become enum cases. Cases already in the enum are always kept, so a regeneration never
- * removes or renames one.
+ * removes or renames one. Kept cases that are not in the free set any more are marked
+ * @deprecated, pointing at the free icon they were renamed to where there is one ($renamed).
  *
  * To update:
  *   composer update afatmustafa/blade-hugeicons
@@ -35,6 +36,27 @@ function matchKey(string $name): string
     return strtolower(str_replace('-', '', $name));
 }
 
+// Older cases whose icon is in the free set under a newer name (same drawing).
+$renamed = [
+    'ArrangeByNumbers19' => 'ArrangeByNumbersOneNine',
+    'ArrangeByNumbers91' => 'ArrangeByNumbersNineOne',
+    'FirstBrecket' => 'FirstBracket',
+    'FirstBrecketCircle' => 'FirstBracketCircle',
+    'FirstBrecketSquare' => 'FirstBracketSquare',
+    'RootFirstBrecket' => 'RootFirstBracket',
+    'RootSecondBrecket' => 'RootSecondBracket',
+    'RootThirdBrecket' => 'RootThirdBracket',
+    'SecondBrecket' => 'SecondBracket',
+    'SecondBrecketCircle' => 'SecondBracketCircle',
+    'SecondBrecketSquare' => 'SecondBracketSquare',
+    'Sorting19' => 'SortingOneNine',
+    'Sorting91' => 'SortingNineOne',
+    'ThirdBrecket' => 'ThirdBracket',
+    'ThirdBrecketCircle' => 'ThirdBracketCircle',
+    'ThirdBrecketSquare' => 'ThirdBracketSquare',
+    'TropicalStormTracks' => 'TropicalStormTracks01',
+];
+
 $svgs = array_map(fn ($file) => basename($file, '.svg'), glob("{$svgPath}/*.svg"));
 
 // Existing cases, kept as they are.
@@ -56,8 +78,11 @@ foreach ($svgs as $name) {
     $svgsByKey[matchKey($name)][] = $name;
 }
 
+$freeIcons = file($freeList, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+$freeKeys = array_flip(array_map('matchKey', $freeIcons));
+
 $notInBlade = [];
-foreach (file($freeList, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $free) {
+foreach ($freeIcons as $free) {
     $key = matchKey($free);
 
     if (isset($covered[$key])) {
@@ -92,8 +117,27 @@ foreach (file($freeList, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $free
 
 asort($cases);
 
+foreach ($renamed as $old => $new) {
+    if (! isset($cases[$old], $cases[$new])) {
+        fwrite(STDERR, "Renamed pair {$old} => {$new} is not in the enum\n");
+        exit(1);
+    }
+}
+
 $lines = implode("\n", array_map(
-    fn ($case, $name) => "    case {$case} = '{$name}';",
+    function ($case, $name) use ($freeKeys, $renamed) {
+        $line = "    case {$case} = '{$name}';";
+
+        if (isset($freeKeys[matchKey($name)])) {
+            return $line;
+        }
+
+        $note = isset($renamed[$case])
+            ? "Not in Hugeicons' free set under this name. Use {$renamed[$case]}, the same icon."
+            : "Not in Hugeicons' free set. Kept so existing code keeps working.";
+
+        return "    /** @deprecated {$note} */\n{$line}";
+    },
     array_keys($cases),
     $cases,
 ));

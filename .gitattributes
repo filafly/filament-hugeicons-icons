@@ -1,0 +1,19 @@
+* text=auto
+ 
+*.md diff=markdown
+*.php diff=php
+ 
+/.github export-ignore
+/tests export-ignore
+.editorconfig export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+CHANGELOG.md export-ignore
+phpunit.xml export-ignore
+/art export-ignore
+/bin export-ignore
+CLAUDE.md export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+/generate-icon-cases.php export-ignore
+/free-icons.txt export-ignore
