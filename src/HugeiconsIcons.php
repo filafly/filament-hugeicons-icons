@@ -229,7 +229,7 @@ class HugeiconsIcons extends IconSet
         'forms:components.rich-editor.toolbar.table_merge_cells' => Hugeicons::TableCellsMerge,
         'forms:components.rich-editor.toolbar.table_split_cell' => Hugeicons::TableCellsSplit,
         'forms:components.rich-editor.toolbar.table_toggle_header_cell' => Hugeicons::TableProperties,
-        'forms:components.rich-editor.toolbar.table_toggle_header_row' => Hugeicons::TableProperties,
+        'forms:components.rich-editor.toolbar.table_toggle_header_row' => Hugeicons::LayoutTable02,
         'forms:components.rich-editor.toolbar.text-color' => Hugeicons::TextColor,
         'forms:components.rich-editor.toolbar.underline' => Hugeicons::TextUnderline,
         'forms:components.rich-editor.toolbar.undo' => Hugeicons::Undo,
