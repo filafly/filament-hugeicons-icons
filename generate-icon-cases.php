@@ -1,95 +1,129 @@
 <?php
 
 /**
- * Simple Icon Updater Script
+ * Regenerates src/Enums/Hugeicons.php from the SVGs shipped by afatmustafa/blade-hugeicons.
  *
- * This script updates the enum file with all available icons from the blade package.
- * It scans the resources/svg directory and generates enum cases automatically.
+ * blade-hugeicons ships more SVGs than Hugeicons' free set, so only icons listed in
+ * free-icons.txt (the exports of the MIT-licensed @hugeicons/core-free-icons npm package)
+ * become enum cases. Cases already in the enum are always kept, so a regeneration never
+ * removes or renames one.
+ *
+ * To update:
+ *   composer update afatmustafa/blade-hugeicons
+ *   npm pack @hugeicons/core-free-icons && tar -tzf hugeicons-core-free-icons-*.tgz \
+ *     | sed -n 's|^package/dist/esm/\(.*\)Icon\.js$|\1|p' | sort > free-icons.txt
+ *   php generate-icon-cases.php
  */
+$root = __DIR__;
+$enumFile = "{$root}/src/Enums/Hugeicons.php";
+$svgPath = "{$root}/vendor/afatmustafa/blade-hugeicons/resources/svg";
+$freeList = "{$root}/free-icons.txt";
 
-// Configuration - Update these values as needed
-$config = [
-    'vendor_package' => 'afatmustafa/blade-hugeicons', // Change this to your actual package
-    'icon_set_name' => 'Hugeicons', // Change this to your icon set name
-    'enum_file' => 'src/Enums/Hugeicons.php', // Change this to your enum file path
-];
-
-echo "🔍 Icon Updater Script\n";
-echo "📦 Package: {$config['vendor_package']}\n";
-echo "🎯 Icon Set: {$config['icon_set_name']}\n\n";
-
-// Find SVG files
-$svgPath = "vendor/{$config['vendor_package']}/resources/svg";
 if (! is_dir($svgPath)) {
-    echo "❌ Error: SVG directory not found: {$svgPath}\n";
-    echo "Please check that:\n";
-    echo "1. The package is installed via composer\n";
-    echo "2. The vendor_package path is correct\n";
-    echo "3. The package has a resources/svg directory\n";
+    fwrite(STDERR, "SVG directory not found: {$svgPath}. Run composer install first.\n");
     exit(1);
 }
 
-// Get all SVG files
-$svgFiles = [];
-$iterator = new RecursiveIteratorIterator(
-    new RecursiveDirectoryIterator($svgPath, RecursiveDirectoryIterator::SKIP_DOTS)
-);
+function caseName(string $name): string
+{
+    return implode('', array_map('ucfirst', explode('-', $name)));
+}
 
-foreach ($iterator as $file) {
-    if ($file->isFile() && $file->getExtension() === 'svg') {
-        $svgFiles[] = basename($file->getPathname(), '.svg');
+// Names match across the two packages once hyphens and case are ignored: "grid-2-x-2" is Grid2x2.
+function matchKey(string $name): string
+{
+    return strtolower(str_replace('-', '', $name));
+}
+
+$svgs = array_map(fn ($file) => basename($file, '.svg'), glob("{$svgPath}/*.svg"));
+
+// Existing cases, kept as they are.
+preg_match_all("/^    case (\w+) = '([^']+)';$/m", file_get_contents($enumFile), $matches, PREG_SET_ORDER);
+$cases = [];
+foreach ($matches as [, $case, $name]) {
+    if (! in_array($name, $svgs, true)) {
+        fwrite(STDERR, "Existing case {$case} has no SVG ({$name}.svg) in blade-hugeicons\n");
+        exit(1);
+    }
+
+    $cases[$case] = $name;
+}
+$kept = count($cases);
+$covered = array_flip(array_map('matchKey', $cases));
+
+$svgsByKey = [];
+foreach ($svgs as $name) {
+    $svgsByKey[matchKey($name)][] = $name;
+}
+
+$notInBlade = [];
+foreach (file($freeList, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $free) {
+    $key = matchKey($free);
+
+    if (isset($covered[$key])) {
+        continue;
+    }
+
+    if (! isset($svgsByKey[$key])) {
+        $notInBlade[] = $free;
+
+        continue;
+    }
+
+    // Some icons have two spellings in blade-hugeicons (log-in, login): prefer the one whose
+    // case name matches the free export name.
+    $candidates = $svgsByKey[$key];
+    $exact = array_values(array_filter($candidates, fn ($name) => caseName($name) === $free));
+    $name = $exact[0] ?? $candidates[0];
+    $case = caseName($name);
+
+    if (preg_match('/^[0-9]/', $case)) {
+        $case = 'Icon'.$case;
+    }
+
+    if (isset($cases[$case])) {
+        fwrite(STDERR, "Duplicate case name {$case} for {$name} and {$cases[$case]}\n");
+        exit(1);
+    }
+
+    $cases[$case] = $name;
+    $covered[$key] = true;
+}
+
+asort($cases);
+
+$lines = implode("\n", array_map(
+    fn ($case, $name) => "    case {$case} = '{$name}';",
+    array_keys($cases),
+    $cases,
+));
+
+$enum = <<<PHP
+<?php
+
+namespace Filafly\Icons\Hugeicons\Enums;
+
+use Filament\Support\Contracts\ScalableIcon;
+use Filament\Support\Enums\IconSize;
+
+enum Hugeicons: string implements ScalableIcon
+{
+{$lines}
+
+    public function getIconForSize(IconSize \$size): string
+    {
+        return match (\$size) {
+            default => "hugeicons-\$this->value",
+        };
     }
 }
 
-if (empty($svgFiles)) {
-    echo "❌ No SVG files found in {$svgPath}\n";
-    exit(1);
-}
+PHP;
 
-echo '📁 Found '.count($svgFiles)." SVG files\n";
+file_put_contents($enumFile, $enum);
 
-// Sort alphabetically
-sort($svgFiles);
+echo 'Generated '.count($cases).' Hugeicons cases ('.$kept.' kept, '.(count($cases) - $kept)." added)\n";
 
-// Generate enum cases
-$enumCases = [];
-foreach ($svgFiles as $filename) {
-    $caseName = filenameToCaseName($filename);
-    $enumCases[] = "    case {$caseName} = '{$filename}';";
-}
-
-// Create enum content
-$enumContent = "<?php
-
-namespace Vendor\\Icons\\{$config['icon_set_name']}\\Enums;
-
-enum {$config['icon_set_name']}: string
-{
-".implode("\n", $enumCases).'
-}
-';
-
-// Ensure the directory exists
-$enumDir = dirname($config['enum_file']);
-if (! is_dir($enumDir)) {
-    mkdir($enumDir, 0755, true);
-    echo "📁 Created directory: {$enumDir}\n";
-}
-
-// Write the enum file
-file_put_contents($config['enum_file'], $enumContent);
-
-echo "✅ Successfully updated enum file: {$config['enum_file']}\n";
-echo '📝 Generated '.count($enumCases)." icon cases\n";
-
-/**
- * Convert filename to enum case name
- */
-function filenameToCaseName(string $filename): string
-{
-    // Split by hyphens and capitalize each part
-    $parts = explode('-', $filename);
-    $parts = array_map('ucfirst', $parts);
-
-    return implode('', $parts);
+if ($notInBlade !== []) {
+    echo count($notInBlade).' free icons not in blade-hugeicons yet: '.implode(', ', $notInBlade)."\n";
 }
