@@ -6,6 +6,8 @@
 
 A Hugeicons icon set implementation for [Filament Icons](https://github.com/filafly/filament-icons), allowing for instant replacement of all icons used within the Filament framework.
 
+The `Hugeicons` enum has 6,128 cases: every icon in Hugeicons' free, MIT-licensed Stroke Rounded set (@hugeicons/core-free-icons 4.5.0) that blade-hugeicons ships, plus a few older spellings kept so existing code keeps working. Hugeicons Pro icons are not included.
+
 More about this package on FilaFly: [Hugeicons icons for Filament on FilaFly](https://filafly.com/plugins/hugeicons-icons).
 
 ## Installation
